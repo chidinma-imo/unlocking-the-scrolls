@@ -66,4 +66,4 @@ nx.onclick=function(){to(i+1)};pv.onclick=function(){to(i-1)};
 addEventListener("keydown",function(e){if(e.key==="ArrowRight")to(i+1);if(e.key==="ArrowLeft")to(i-1)});
 var sx=null;addEventListener("pointerdown",function(e){sx=e.clientX});addEventListener("pointerup",function(e){if(sx===null)return;var d=e.clientX-sx;sx=null;if(Math.abs(d)>60)to(i+(d<0?1:-1))});
 go.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();h.classList.add("leaving");setTimeout(function(){location.href=go.href},950);setTimeout(function(){h.classList.remove("leaving")},6000)});addEventListener("pageshow",function(){h.classList.remove("leaving")});
-paint();h.classList.add("js")})();</script></body></html>
+paint();h.classList.add("js")})();</script><script src="letters.js" defer></script></body></html>

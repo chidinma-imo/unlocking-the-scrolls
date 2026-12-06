@@ -2,7 +2,7 @@
    Clicking a main-nav item opens a sealed letter. The seal breaks, the flap opens,
    the letter unfolds, and a button leads on to the full page.
 
-   HOW TO USE: put this one line before </body> on any page that has the main nav:
+   HOW TO USE: this one line is before </body> on every page that has the main nav:
      <script src="letters.js" defer></script>
 
    If JavaScript fails or is off, the nav links simply go to their pages as normal.
@@ -27,6 +27,11 @@
       title: "Theology",
       text: "Doctrine, searched out in Scripture. Angelology lives here too, along with whatever else is being examined.",
       go: "Open Theology"
+    },
+    "about.html": {
+      title: "About",
+      text: "Who is behind the scrolls, and why they were opened. Start from the beginning and read on.",
+      go: "Read the story"
     },
     "characters.html": {
       title: "Characters",
@@ -214,25 +219,11 @@
 
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest ? e.target.closest("header.site nav.main a, .bar a") : null;
-    if (!a || a.target === "_blank") return;
+    var a = e.target.closest ? e.target.closest("nav.main a, .bar a") : null;
+    if (!a || a.target === "_blank" || a.getAttribute("aria-current") === "page") return;
     var key = keyOf(a);
     if (!LETTERS[key]) return;
     e.preventDefault();
     show(key, a);
   });
-
-  /* Add "Characters" to the header nav if it isn't there yet */
-  function addCharacters() {
-    var nav = document.querySelector("header.site nav.main");
-    if (!nav || nav.querySelector('a[href$="characters.html"]')) return;
-    var link = document.createElement("a");
-    link.href = "characters.html";
-    link.textContent = "Characters";
-    var about = nav.querySelector('a[href$="about.html"]');
-    if (about) nav.insertBefore(link, about); else nav.appendChild(link);
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addCharacters);
-  else addCharacters();
 })();
