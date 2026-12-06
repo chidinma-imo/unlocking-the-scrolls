@@ -32,11 +32,6 @@
       title: "Characters",
       text: "People of Scripture, studied closely. This scroll is still being written, and the first study will appear here when it is ready.",
       go: null
-    },
-    "about.html": {
-      title: "About",
-      text: "Why Unlocking The Scrolls exists, and how it began. Come and read the story.",
-      go: "Read the story"
     }
   };
 
