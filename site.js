@@ -5,8 +5,8 @@
   tools.hidden = false;
   var q = document.getElementById("q"), st = document.getElementById("st");
   function go() {
-    var t = q.value.toLowerCase(), s = st.value;
+    var t = q.value.toLowerCase(), s = st ? st.value : "";
     [].forEach.call(lib.children, function (r) { r.style.display = ((!s || r.dataset.s === s) && r.dataset.t.indexOf(t) > -1) ? "" : "none"; });
   }
-  q.oninput = st.onchange = go;
+  q.oninput = go; if (st) st.onchange = go;
 })();
