@@ -91,3 +91,17 @@ blockquote{margin:1.3rem 0;padding:.6rem 0 .6rem 1.5rem;border-left:3px solid va
 @media(max-width:860px){body{font-size:1.15rem}.study{grid-template-columns:1fr;gap:0;margin-top:-1rem}aside.toc{position:static;max-height:none;padding:1rem;margin-bottom:1rem;border:1px solid rgba(168,144,95,.3)}
 .row{grid-template-columns:2.6rem 1fr 1.2rem}.row .rs{display:none}.row .no{font-size:1.8rem}.hero h1 i{letter-spacing:.4em}.btn.ghost{margin:.8rem 0 0}.pn a{max-width:100%}.part-head{margin:3rem 0 0}.hero::after{background:radial-gradient(circle at 20% 30%,rgba(227,211,168,.5) 0 1px,transparent 2px),radial-gradient(circle at 74% 22%,rgba(227,211,168,.4) 0 1px,transparent 2px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Phones: tidy header when the menu wraps onto two rows */
+@media (max-width:760px){
+  header.site{background:linear-gradient(rgba(12,10,8,.97) 85%,rgba(12,10,8,0))}
+  header.site .bar{padding:.85rem 1.2rem 1rem;gap:.6rem}
+  header.site .brand{font-size:.95rem;letter-spacing:.2em}
+  header.site nav.main{gap:.5rem .85rem;justify-content:space-between;width:100%;flex-wrap:nowrap}
+  header.site nav.main a{font-size:.55rem;letter-spacing:.07em;white-space:nowrap}
+  body:not(.home) main{padding-top:8.6rem}
+  .shero{padding-top:9.2rem}
+}
+@media (max-width:340px){
+  header.site nav.main{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1rem}
+}
